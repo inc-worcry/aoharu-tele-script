@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F7941D">
+<title>AOHARU 長期インターン紹介｜テレアポ・トークスクリプト</title>
+<style>
+  :root{
+    --orange:#F7941D; --orange-light:#FFF3E0;
+    --blue:#29ABE2; --blue-light:#E0F5FB;
+    --navy:#1A3050;
+    --bg:#EFEFF1; --card:#FFFFFF;
+    --text:#1A1A2A; --muted:#5A5A70;
+    --border:#E2DFDA; --note:#F3F4F6;
+    --line:#EBEBEB;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14161B; --card:#1D2027; --text:#ECEDF1; --muted:#A2A6B4;
+      --border:#2E323C; --note:#20242C; --orange-light:#2A2118; --blue-light:#12252E; --line:#2A2E38;
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#EFEFF1; --card:#FFFFFF; --text:#1A1A2A; --muted:#5A5A70;
+    --border:#E2DFDA; --note:#F3F4F6; --orange-light:#FFF3E0; --blue-light:#E0F5FB; --line:#EBEBEB;
+  }
+  :root[data-theme="dark"]{
+    --bg:#14161B; --card:#1D2027; --text:#ECEDF1; --muted:#A2A6B4;
+    --border:#2E323C; --note:#20242C; --orange-light:#2A2118; --blue-light:#12252E; --line:#2A2E38;
+  }
+  *{box-sizing:border-box;}
+  body{background:var(--bg); color:var(--text); font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif; line-height:1.85; margin:0;}
+  .wrap{max-width:940px; margin:0 auto; padding:48px 40px 80px;}
+  .head{position:relative; margin-bottom:40px;}
+  .brand{position:absolute; top:0; right:0; font-weight:700; color:var(--navy); letter-spacing:.02em;}
+  :root[data-theme="dark"] .brand,@media (prefers-color-scheme:dark){}
+  .eyebrow{font-size:12px; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px;}
+  h1{font-size:30px; line-height:1.35; margin:0 0 6px; font-weight:800; text-wrap:balance;}
+  h1 .u{border-bottom:4px solid var(--orange); padding-bottom:2px;}
+  .lede{color:var(--muted); font-size:15px; margin-top:14px; max-width:70ch;}
+  .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;}
+  .chip{font-size:12.5px; padding:5px 12px; border-radius:999px; background:var(--card); border:1px solid var(--border);}
+  .chip b{color:var(--text);}
+  .chip.o{border-color:var(--orange);}
+  .chip.b{border-color:var(--blue);}
+  section{margin:0 0 34px;}
+  h2{font-size:19px; margin:0 0 16px; padding-left:12px; border-left:4px solid var(--blue); font-weight:800;}
+  .num{color:var(--muted); font-weight:700; margin-right:8px; font-variant-numeric:tabular-nums;}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px 26px; margin-bottom:16px;}
+  .card + .card{margin-top:0;}
+  .role{display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:6px; margin-bottom:2px;}
+  .role.you{background:var(--orange-light); border:1px solid var(--orange);}
+  .role.them{background:var(--note); border:1px solid var(--border); color:var(--muted);}
+  .line{margin:8px 0 18px; font-size:15.5px;}
+  .line .say{display:block; margin-top:4px;}
+  .them-line{color:var(--muted); font-style:italic;}
+  .hint{font-size:13px; color:var(--muted); background:var(--note); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin:14px 0;}
+  .hint b{color:var(--text);}
+  .flag{display:inline-block; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:5px; border:1px solid var(--orange); margin-left:6px;}
+  table{width:100%; border-collapse:collapse; font-size:14px; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden;}
+  thead th{background:var(--blue-light); text-align:left; padding:12px 14px; font-weight:700; border-bottom:1px solid var(--border);}
+  td{padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:last-child td{border-bottom:0;}
+  td.q{font-weight:700; width:34%;}
+  .seg{border-left:4px solid var(--orange); padding:16px 20px; background:var(--card); border-radius:0 12px 12px 0; border-top:1px solid var(--border); border-right:1px solid var(--border); border-bottom:1px solid var(--border); margin-bottom:14px;}
+  .seg h3{margin:0 0 4px; font-size:15.5px;}
+  .seg .tag{font-size:12px; color:var(--muted);}
+  .seg p{margin:8px 0 0; font-size:14.5px;}
+  .steps{counter-reset:s; list-style:none; padding:0; margin:0;}
+  .steps li{position:relative; padding:6px 0 6px 34px; margin:0; font-size:15px;}
+  .steps li::before{counter-increment:s; content:counter(s); position:absolute; left:0; top:6px; width:22px; height:22px; border-radius:50%; border:1.5px solid var(--blue); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:680px){.two{grid-template-columns:1fr;} .wrap{padding:32px 20px 60px;} td.q{width:auto;}}
+  .foot{margin-top:44px; padding-top:16px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted);}
+  .foot .bar{display:inline-block; width:40px; height:4px; background:var(--orange); vertical-align:middle; margin-right:8px;}
+  strong.k{background:var(--blue-light); padding:0 4px; border-radius:4px;}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <div class="head">
+    <div class="brand">WorCry</div>
+    <div class="eyebrow">AOHARU 長期インターン紹介 ／ アウトバウンド</div>
+    <h1>テレアポ・<span class="u">トークスクリプト</span></h1>
+    <p class="lede">「長期ターゲット_822社」リスト向け。<b>新卒採用をしている × 営業組織がある × 長期インターンはまだ活用していない</b>企業を想定した、受付突破からアポ確定・切り返しまでの通し台本です。</p>
+    <div class="meta">
+      <span class="chip"><b>対象</b>　822社</span>
+      <span class="chip o"><b>ゴール</b>　オンライン商談15〜20分の獲得</span>
+      <span class="chip b"><b>提供価値</b>　早期母集団 ＋ 現場の営業戦力</span>
+    </div>
+  </div>
+
+  <section>
+    <h2><span class="num">00</span>このリストの前提（30秒で頭に入れる）</h2>
+    <div class="card">
+      <div class="two">
+        <div>
+          <p style="margin:0 0 6px"><b>相手の共通項</b></p>
+          <ul style="margin:0; padding-left:18px; color:var(--text)">
+            <li>新卒で<b>営業職</b>を採用している</li>
+            <li>成長・拡大フェーズ（IT/SaaS/ベンチャー中心）</li>
+            <li>大学1・2年生の<b>長期インターンは未活用</b>の可能性が高い</li>
+          </ul>
+        </div>
+        <div>
+          <p style="margin:0 0 6px"><b>だから刺さる一言</b></p>
+          <p style="margin:0" class="hint" >「御社は新卒で営業を採られていますが、<b>大学1・2年生の段階から接点を持つ取り組み</b>は、いま何かされていますか？」</p>
+        </div>
+      </div>
+      <div class="hint" style="margin-bottom:0"><b>使い方</b>　太字の〈フック〉と〈アポ打診〉は必ず言い切る。あとは相手に喋らせて合わせる。リストの列<strong class="k">セグメント適合度</strong>・<strong class="k">引っ張り元媒体</strong>で、下の「03 セグメント別フック」を差し替える。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">01</span>受付突破</h2>
+    <div class="card">
+      <div class="line">
+        <span class="role you">自分</span>
+        <span class="say">「お世話になっております。<b>WorCry（ワークライ）</b>の〇〇と申します。<b>新卒採用のご担当者さま</b>はいらっしゃいますでしょうか？」</span>
+      </div>
+      <div class="line">
+        <span class="role them">受付</span>
+        <span class="say them-line">「ご用件は？」</span>
+      </div>
+      <div class="line">
+        <span class="role you">自分</span>
+        <span class="say">「<b>大学1・2年生の長期インターン</b>に関するご案内で、御社の<b>新卒採用の母集団づくり</b>に関わるお話です。ご担当者さまに、<b>3分ほどで概要だけ</b>お伝えできればと存じます。」</span>
+      </div>
+      <div class="hint"><b>ポイント</b>　「営業を売りたい」ではなく「採用の話」として通す。売り込み臭を消し、"担当者に繋ぐ理由"を先に渡す。名指しできる担当者名があれば必ず名前で。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>担当者トーク（メイン）</h2>
+    <div class="card">
+      <div class="line">
+        <span class="role you">① つかみ</span>
+        <span class="say">「お忙しいところ恐れ入ります。<b>1分だけ</b>よろしいでしょうか。御社が<b>新卒で営業職の採用</b>に力を入れていらっしゃると拝見して、ご連絡しました。」</span>
+      </div>
+      <div class="line">
+        <span class="role you">② 課題喚起（質問で握る）</span>
+        <span class="say">「最近は学生の動き出しが早く、3年生の段階では優秀層の取り合いになりがちです。<b>御社では、大学1・2年生のうちから接点を持つ取り組みは、何かされていますか？</b>」</span>
+        <span class="say them-line" style="margin-top:6px">→ 相手の回答を受けて「なるほど、では〜」と繋ぐ。ここは<b>聞く</b>。</span>
+      </div>
+      <div class="line">
+        <span class="role you">③ 提案（価値は2つに絞る）</span>
+        <span class="say">「私たちは、<b>成長意欲の高い大学1・2年生を長期インターンとしてご紹介</b>するサービスです。ポイントは2つで、
+        <br>① 営業やインサイドセールスの実務を任せられるので<b>現場の戦力</b>になること、
+        <br>② 早期から御社を深く理解した学生が、そのまま<b>新卒の母集団・内定承諾</b>につながることです。」</span>
+      </div>
+      <div class="line">
+        <span class="role you">④ アポ打診（二者択一で閉じる）</span>
+        <span class="say">「御社の採用計画に合うか、<b>15〜20分ほどオンラインで事例を交えて</b>ご説明させてください。<b>来週ですと、火曜の午前と木曜の午後</b>でしたら、どちらがご都合よろしいでしょうか？」</span>
+      </div>
+      <div class="hint" style="margin-bottom:0"><b>鉄則</b>　「ご興味ありますか？」と聞かない（Noを誘発する）。<b>日程の二択</b>で締める。金額・詳細は商談で、と切り分ける。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>セグメント別フック（②課題喚起を差し替え）</h2>
+    <div class="seg">
+      <h3>A｜FastGrow系・高適合の成長ベンチャー <span class="tag">（列：セグメント適合度＝A_高適合／媒体＝FastGrow）</span></h3>
+      <p>「<b>急拡大フェーズ</b>だと、営業やCSの採用が事業スピードに追いつかないタイミングかと思います。<b>即戦力の長期インターン</b>で現場を支えつつ、<b>新卒の早期母集団</b>も同時に作れるのが強みです。」</p>
+    </div>
+    <div class="seg">
+      <h3>B｜マイナビ等で新卒営業を継続採用 <span class="tag">（列：媒体＝マイナビ／新卒営業募集＝Y）</span></h3>
+      <p>「新卒で営業職を<b>継続的に採用</b>されていますが、<b>母集団の質や内定承諾の歩留まり</b>に課題を感じられることはないでしょうか。<b>1・2年生から関係を作る</b>と、承諾率が大きく変わります。」</p>
+    </div>
+    <div class="seg">
+      <h3>C｜インターンに積極的な企業 <span class="tag">（列：媒体＝ワンキャリ／インターン積極）</span></h3>
+      <p>「すでに<b>短期インターン</b>に力を入れていらっしゃると拝見しました。単発の短期に、<b>通年で関われる長期インターン</b>を組み合わせると、学生の<b>見極め精度と接触期間</b>が一気に上がります。」</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>想定される断り × 切り返し</h2>
+    <table>
+      <thead><tr><th>相手の反応</th><th>切り返し</th></tr></thead>
+      <tbody>
+        <tr><td class="q">今は間に合っている／必要ない</td><td>「承知しました。今すぐの採用というより、<b>来年度以降の母集団づくりの選択肢</b>として、情報だけお持ちいただければと。15分だけいただけませんか。」</td></tr>
+        <tr><td class="q">受け入れ体制がない</td><td>「<b>受け入れ設計から伴走</b>します。任せる業務の切り出し方や指導の型もお渡しするので、ゼロからでも始められます。そこも含めてご説明します。」</td></tr>
+        <tr><td class="q">学生は戦力にならないのでは</td><td>「ご懸念はもっともです。だからこそ<b>成長意欲でスクリーニングした学生</b>に限定しています。実際の成果イメージを事例でお見せできます。」</td></tr>
+        <tr><td class="q">費用はいくら？</td><td>「料金は稼働イメージで変わるので、<b>御社の想定に合わせて商談でご説明</b>します。まずは概要を15分だけ。無理に進める話ではありません。」</td></tr>
+        <tr><td class="q">資料だけ送って</td><td>「もちろんお送りします。ただ<b>御社の状況で刺さる事例が変わる</b>ので、送付前に5分だけ状況を伺えますか。その方が的確な資料をお渡しできます。」</td></tr>
+        <tr><td class="q">他社と何が違う？</td><td>「<b>大学1・2年生に特化</b>し、"成長支援"を軸に学生を絞っている点です。だから<b>そのまま新卒接続</b>まで見据えられます。」</td></tr>
+        <tr><td class="q">もう長期インターンをやっている</td><td>「素晴らしいですね。現状は<b>"母集団の確保"と"戦力化"のどちらに課題</b>がありますか。その部分を補完できるかご提案します。」</td></tr>
+        <tr><td class="q">担当ではない／決裁権がない</td><td>「失礼しました。<b>新卒採用の企画をご担当の方</b>には、どなたにお繋ぎいただくのがよろしいでしょうか。」</td></tr>
+        <tr><td class="q">今は忙しい</td><td>「失礼しました。改めます。<b>比較的お手すきなのは何曜日の何時頃</b>でしょうか。その時間に合わせてご連絡します。」</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span>アポ確定クロージング ＆ 次アクション</h2>
+    <div class="card">
+      <div class="line" style="margin-bottom:10px">
+        <span class="role you">確認トーク</span>
+        <span class="say">「ありがとうございます。<b>〇月〇日（〇）〇時から、Zoomで20分</b>、〇〇様にご参加いただく形で承知しました。この後<b>確認メールと当日のURL</b>をお送りしますので、<b>メールアドレス</b>を頂戴できますか。」</span>
+      </div>
+      <p style="margin:0 0 8px"><b>取りこぼさず確認する5点</b></p>
+      <ol class="steps">
+        <li>日時（曜日まで復唱）</li>
+        <li>所要時間（15〜20分）と形式（Zoom等）</li>
+        <li>先方の出席者・役職（追加で呼べる人がいるか）</li>
+        <li>メールアドレス（確認メール＆招待URL送付先）</li>
+        <li>当日聞きたいこと・現状の課題を一言</li>
+      </ol>
+      <div class="hint" style="margin:16px 0 0"><b>通話後すぐ</b>　スプレッドシート「長期ターゲット_822社」の<strong class="k">ステータス</strong>列を <b>アポ獲得／再架電（日時）／見送り</b> に更新。確認メール送付までを1コールの完了とする。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span>話し方のコツ・NG</h2>
+    <div class="two">
+      <div class="card" style="margin:0">
+        <p style="margin:0 0 8px"><b>やる</b></p>
+        <ul style="margin:0; padding-left:18px">
+          <li>明るく、テンポよく、少しゆっくり</li>
+          <li>質問で<b>相手に喋らせる</b>（説明は短く）</li>
+          <li>復唱で合意を積み上げる</li>
+          <li>断られても<b>次の接点</b>（曜日・時間）を取る</li>
+        </ul>
+      </div>
+      <div class="card" style="margin:0">
+        <p style="margin:0 0 8px"><b>やらない</b></p>
+        <ul style="margin:0; padding-left:18px">
+          <li>「ご興味ありますか？」（Noを誘発）</li>
+          <li>一方的な機能説明・専門用語の連発</li>
+          <li>金額を電話で断定する</li>
+          <li>押し切る・食い下がりすぎる</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot"><span class="bar"></span>WorCry ／ AOHARU 長期インターン紹介　—　〇〇（担当者名）・料金・実績数値は自社の最新情報に差し替えてご利用ください。</div>
+</div>
+
+</body>
+</html>
